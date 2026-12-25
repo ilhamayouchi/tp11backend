@@ -1,0 +1,56 @@
+name: Tests et déploiement Compose
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run setup
+      - run: docker compose config -q && docker compose up -d --build --wait --wait-timeout 200
+      - name: Vérifier la documentation et tester les API
+        run: |
+          curl -fsSL http://127.0.0.1:8081/swagger-ui.html >/dev/null
+          curl -fsSL http://127.0.0.1:8082/api-docs/ >/dev/null
+          curl -fsSL http://127.0.0.1:8083/docs >/dev/null
+          node scripts/collections.js
+          npm run test:api
+          docker compose ps | tee reports/containers.txt
+          docker compose images | tee reports/images.txt
+          docker stats --no-stream | tee reports/metrics.txt
+      - if: failure()
+        run: docker compose logs --tail=60
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-et-docker
+          path: reports/
+      - if: always()
+        run: docker compose down
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: ./mvnw -B -ntp test
+        working-directory: product-api-spring
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm test
+        working-directory: product-api-express
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_sqlite
+          coverage: none
+      - run: composer install --prefer-dist --no-interaction && php artisan l5-swagger:generate && php vendor/bin/phpunit
+        working-directory: product-api-laravel

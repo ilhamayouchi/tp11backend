@@ -1,0 +1,74 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: products
+      MYSQL_USER: lab
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Exécuter npm run setup}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Exécuter npm run setup}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-products.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -ulab products -e 'SELECT id FROM products LIMIT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  spring-api:
+    build: ./product-api-spring
+    depends_on:
+      mysql: {condition: service_healthy}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/products?allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: lab
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports: ["127.0.0.1:8081:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/api/products"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  express-api:
+    build: ./product-api-express
+    depends_on:
+      mysql: {condition: service_healthy}
+    environment:
+      DB_HOST: mysql
+      DB_USER: lab
+      DB_NAME: products
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports: ["127.0.0.1:8082:3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/products').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  php-fpm:
+    build: {context: ./product-api-laravel, target: php}
+    depends_on:
+      mysql: {condition: service_healthy}
+    environment:
+      DB_HOST: mysql
+      DB_DATABASE: products
+      DB_USERNAME: lab
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_KEY: ${APP_KEY:?Exécuter npm run setup}
+      APP_URL: http://127.0.0.1:8083
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1',9000)?0:1);"]
+      interval: 5s
+      retries: 20
+  laravel-api:
+    build: {context: ./product-api-laravel, target: nginx}
+    depends_on:
+      php-fpm: {condition: service_healthy}
+    ports: ["127.0.0.1:8083:80"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/api/products"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+volumes:
+  mysql-data:

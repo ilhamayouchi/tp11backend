@@ -1,0 +1,27 @@
+{
+  "name": "tp11backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm --prefix product-api-express test",
+    "setup": "node scripts/setup.js",
+    "test:api": "node scripts/newman.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilhamayouchi/tp11backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ilhamayouchi/tp11backend/issues"
+  },
+  "homepage": "https://github.com/ilhamayouchi/tp11backend#readme",
+  "devDependencies": {
+    "js-yaml": "^4.3.3",
+    "newman": "^6.2.3"
+  }
+}

@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: Product API – Express
+  version: '1.0'
+paths:
+  /api/products:
+    get:
+      summary: Lister les produits
+      description: Retourne le catalogue complet.
+      responses:
+        '200':
+          description: Catalogue
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Product'}}
+    post:
+      summary: Créer un produit
+      description: Enregistre le nom et le prix et attribue un identifiant.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProductInput'}
+      responses:
+        '201':
+          description: Produit créé
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Product'}
+        '400': {description: Nom ou prix invalide}
+  /api/products/{id}:
+    get:
+      summary: Consulter un produit
+      description: Recherche par identifiant numérique.
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200':
+          description: Produit trouvé
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Product'}
+        '400': {description: Identifiant invalide}
+        '404': {description: Produit introuvable}
+components:
+  schemas:
+    ProductInput:
+      type: object
+      required: [name, price]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 120, example: Clavier mécanique}
+        price: {type: number, minimum: 0, maximum: 99999999.99, multipleOf: 0.01, example: 79.99}
+    Product:
+      allOf:
+        - $ref: '#/components/schemas/ProductInput'
+        - type: object
+          required: [id]
+          properties:
+            id: {type: integer, example: 1}
