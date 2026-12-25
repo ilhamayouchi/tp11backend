@@ -121,3 +121,15 @@ docker compose down
 ```
 
 La commande MySQL demande la valeur de `DB_PASSWORD` du fichier local. L’arrêt conserve le volume. Le [workflow GitHub Actions](.github/workflows/verify.yml) vérifie les frameworks, construit les images et archive les résultats Newman et les mesures Docker dans `newman-et-docker`.
+
+### Mesures Docker sur GitHub Actions
+
+Le [déploiement Linux du 25 décembre](https://github.com/ilhamayouchi/tp11backend/actions/runs/51761539206) a démarré les cinq services et validé les 30 assertions Newman. Les captures des interfaces Swagger et du rapport Newman local proviennent du PC. Le relevé ci-dessous est issu des fichiers de mesure du runner GitHub.
+
+![État de santé, taille des images, CPU et mémoire des cinq services](screenshots/docker.png)
+
+La [première construction](https://github.com/ilhamayouchi/tp11backend/actions/runs/51761145025) utilisait un JRE complet. Avec `jlink`, l’image Spring passe de **126 à 93,1 Mo**, soit une baisse de 26 %. MySQL occupe le plus de mémoire lors du relevé (371,8 Mio). Pour Laravel, il faut compter les deux processus, soit environ 42 Mio pour Nginx et PHP-FPM réunis. Les pourcentages CPU sont instantanés et varient avec l’activité des contrôles de santé.
+
+[État des conteneurs](docs/ci51761539206/containers.txt) · [Taille des images](docs/ci51761539206/images.txt) · [Mesures brutes](docs/ci51761539206/metrics.txt) · [Newman sous Docker](docs/ci51761539206/results.json)
+
+Pour reproduire le tableau à partir des mesures archivées, exécuter `node scripts/docker-report.js docs/ci51761539206` puis ouvrir `docs/docker.html`.

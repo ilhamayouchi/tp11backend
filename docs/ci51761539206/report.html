@@ -1,0 +1,25 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Lab 11 · Newman</title>
+<style>body{margin:4% auto;max-width:1180px;font:18px system-ui;color:#172740;background:#f6f8fc}h1{font-size:40px}h2{margin:0 0 25px}article{background:white;padding:24px;border-top:5px solid #2766bf}main{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}td,th{text-align:left;padding:15px 6px;border-bottom:1px solid #dde3e9}table{width:100%;font-size:16px}small{color:#566980}b{color:#086852}strong{color:#ad2525}</style>
+<small>LAB 11 &nbsp; / &nbsp; NEWMAN &nbsp; / &nbsp; 2026-12-25T09:18:36.321Z</small>
+<h1>Tests fonctionnels du catalogue</h1><p>Durées observées pour une exécution locale de chaque collection. Les réponses 400 et 404 sont attendues.</p><main>
+<article><h2>Spring</h2><p>10 assertions · 0 échec(s)</p><table><tr><th>Requête</th><th>HTTP</th><th>ms</th></tr>
+<tr><td><small>POST</small><br>Create Product</td><td><b>201</b></td><td>157</td></tr>
+<tr><td><small>GET</small><br>List Products</td><td><b>200</b></td><td>12</td></tr>
+<tr><td><small>GET</small><br>Get Product</td><td><b>200</b></td><td>20</td></tr>
+<tr><td><small>POST</small><br>Invalid Price</td><td><b>400</b></td><td>39</td></tr>
+<tr><td><small>GET</small><br>Missing Product</td><td><b>404</b></td><td>9</td></tr>
+</table></article>
+<article><h2>Express</h2><p>10 assertions · 0 échec(s)</p><table><tr><th>Requête</th><th>HTTP</th><th>ms</th></tr>
+<tr><td><small>POST</small><br>Create Product</td><td><b>201</b></td><td>18</td></tr>
+<tr><td><small>GET</small><br>List Products</td><td><b>200</b></td><td>4</td></tr>
+<tr><td><small>GET</small><br>Get Product</td><td><b>200</b></td><td>5</td></tr>
+<tr><td><small>POST</small><br>Invalid Price</td><td><b>400</b></td><td>5</td></tr>
+<tr><td><small>GET</small><br>Missing Product</td><td><b>404</b></td><td>5</td></tr>
+</table></article>
+<article><h2>Laravel</h2><p>10 assertions · 0 échec(s)</p><table><tr><th>Requête</th><th>HTTP</th><th>ms</th></tr>
+<tr><td><small>POST</small><br>Create Product</td><td><b>201</b></td><td>46</td></tr>
+<tr><td><small>GET</small><br>List Products</td><td><b>200</b></td><td>10</td></tr>
+<tr><td><small>GET</small><br>Get Product</td><td><b>200</b></td><td>9</td></tr>
+<tr><td><small>POST</small><br>Invalid Price</td><td><b>400</b></td><td>7</td></tr>
+<tr><td><small>GET</small><br>Missing Product</td><td><b>404</b></td><td>11</td></tr>
+</table></article></main></html>

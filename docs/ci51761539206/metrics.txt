@@ -1,0 +1,6 @@
+CONTAINER ID   NAME                        CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O       PIDS
+5fef170f1ecc   tp11backend-laravel-api-1   3.47%     5.453MiB / 7.746GiB   0.07%     16.5kB / 19.8kB   2MB / 4.1kB     3
+9522a30e4305   tp11backend-php-fpm-1       4.32%     36.59MiB / 7.746GiB   0.46%     15.3kB / 18.4kB   0B / 8.19kB     3
+53e7189ed959   tp11backend-express-api-1   25.79%    20.51MiB / 7.746GiB   0.26%     7.36kB / 9.95kB   0B / 0B         11
+e4d1503f0fca   tp11backend-spring-api-1    0.28%     239.8MiB / 7.746GiB   3.02%     34.1kB / 36.8kB   0B / 0B         38
+dd160da3f118   tp11backend-mysql-1         0.42%     371.8MiB / 7.746GiB   4.69%     42.4kB / 39.1kB   147kB / 260MB   50

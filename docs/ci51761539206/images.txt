@@ -1,0 +1,6 @@
+CONTAINER                   REPOSITORY                TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+tp11backend-express-api-1   tp11backend-express-api   latest              linux/amd64         f311bbb5d23f        56.3MB              About a minute ago
+tp11backend-laravel-api-1   tp11backend-laravel-api   latest              linux/amd64         4f26608c0471        28.8MB              45 seconds ago
+tp11backend-mysql-1         mysql                     8.0                 linux/amd64         7dcddc01f13b        234MB               7 months ago
+tp11backend-php-fpm-1       tp11backend-php-fpm       latest              linux/amd64         a5197a4e8f3a        50.2MB              46 seconds ago
+tp11backend-spring-api-1    tp11backend-spring-api    latest              linux/amd64         9b224182f660        93.1MB              29 seconds ago

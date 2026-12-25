@@ -1,0 +1,6 @@
+NAME                        IMAGE                     COMMAND                  SERVICE       CREATED          STATUS                    PORTS
+tp11backend-express-api-1   tp11backend-express-api   "docker-entrypoint.s…"   express-api   25 seconds ago   Up 14 seconds (healthy)   127.0.0.1:8082->3000/tcp
+tp11backend-laravel-api-1   tp11backend-laravel-api   "/docker-entrypoint.…"   laravel-api   25 seconds ago   Up 8 seconds (healthy)    127.0.0.1:8083->80/tcp
+tp11backend-mysql-1         mysql:8.0                 "docker-entrypoint.s…"   mysql         26 seconds ago   Up 25 seconds (healthy)   3306/tcp, 33060/tcp
+tp11backend-php-fpm-1       tp11backend-php-fpm       "docker-php-entrypoi…"   php-fpm       25 seconds ago   Up 14 seconds (healthy)   9000/tcp
+tp11backend-spring-api-1    tp11backend-spring-api    "/opt/java/bin/java …"   spring-api    25 seconds ago   Up 14 seconds (healthy)   127.0.0.1:8081->8080/tcp
